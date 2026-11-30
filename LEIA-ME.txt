@@ -1,0 +1,30 @@
+PLANTÃO DO URUBU - organização da pasta
+=======================================
+
+mascotes\   PNGs transparentes, numerados por uso:
+  01_reporter_noticias         -> padrão de todo post de notícia
+  02_comemorando_vitoria       -> vitória, título, gol, contratação confirmada
+  03_guerreiro_dia_de_jogo     -> dia de jogo / "pronto para a batalha"
+  04_determinado_pre_jogo      -> escalação provável, véspera de jogo
+  05_oculos_confiante          -> números, estatísticas, história do clube
+  06_pensativo_rumores         -> sondagens, rumores, "pode acontecer", empate
+  07_desespero_derrota_lesao   -> derrota, lesão, departamento médico
+  08_apontando_chamada         -> enquete, chamada para comentar/seguir
+
+modelo\
+  template.py       -> post de NOTÍCIA (foto + manchete + linha fina)
+  template_jogo.py  -> posts de JOGO (sem foto):
+      escalacao(...)  "ESCALAÇÃO PROVÁVEL" (confirmada=False) ou "ESCALAÇÃO CONFIRMADA" (confirmada=True)
+      guerra(...)     "PRONTO PRA GUERRA"
+      apito(...)      "APITO FINAL" (mascote 02/06/07 conforme vitória/empate/derrota)
+  costurar_foto.py  -> monta a foto a partir de capturas do navegador
+  exemplo_post.png / exemplo_apito.png
+
+KIT DE CADA JOGO DO FLAMENGO (4 posts)
+  1. Véspera ............ ESCALAÇÃO PROVÁVEL   (mascote 04)
+  2. Manhã do jogo ...... PRONTO PRA GUERRA    (mascote 03)
+  3. ~1h antes .......... ESCALAÇÃO CONFIRMADA (mascote 04)
+  4. Logo após o jogo ... APITO FINAL          (mascote 02/06/07)
+  Horários nas artes sempre no horário de Brasília.
+
+posts\      artes geradas para aprovação (uma subpasta por dia: AAAA-MM-DD)
