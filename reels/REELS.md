@@ -36,3 +36,14 @@ hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos c
 - Cores: fundo #0E0E0E, vermelho #D7141A, branco #F4F1EA, dourado #D9A441. Fontes: Anton (títulos) e Montserrat (textos).
 - Sem imagens reais de jogos nem escudos; usar os ícones de `motor/icones/` (SVG e PNG).
 - Saída: H.264 1080x1920 30 fps (crf 22, maxrate 4M), AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s e menos de 20 MB.
+
+## Roteiros e agenda do 1º lote (aprovado em 08/12/2026)
+Textos de narração em `roteiros/` (só o que o Marcos lê, sem marcações). Ordem de publicação:
+01 Mundial 1981 (08/12) · 02 Por que o urubu (09/12) · 03 O Flamengo nasceu no mar (10/12) · 04 Os 3 minutos de Lima (11/12) ·
+05 Zico em números (12/12) · 06 O tetra da Libertadores (13/12) · 07 O maior público da história (14/12, véspera dos 63 anos do Fla-Flu de 1963).
+Análise de engajamento e visualizações combinada para 15/12/2026.
+Fatos-base (já conferidos): urubu solto em 1969 em Fla x Botafogo, vitória 2x1, mascote anterior Popeye · fundação 17/11/1895, festa no
+15/11, azul e ouro trocado por rubro-negro em 1896, futebol em 1911 com dissidentes do Fluminense, 1º Fla-Flu 1912 (Flu 3x2) ·
+Lima 23/11/2019: Borré 14', Gabigol 89' e 90+2', 1ª final única, Brasileiro confirmado no dia seguinte · Zico: 508 gols (~730 jogos),
+333 no Maracanã, 19 em Fla-Flu · tetra: 1981, 2019, 2022 (Guayaquil, Gabigol 45+3', campanha invicta), 2025 (Lima, 29/11, Danilo de
+cabeça após escanteio de Arrascaeta, 1x0 Palmeiras) · Fla-Flu 15/12/1963: 194.603 pessoas, 0x0, Marcial, fim de jejum de 7 anos, Zico com 10 anos na arquibancada.
