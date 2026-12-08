@@ -11,8 +11,10 @@ sem apresentador. O Marcos grava a narração; o vídeo é montado pelo motor de
 ## Publicação diária (tarefa agendada das 19h)
 1. Pegue o arquivo de MENOR número em `fila/` que tenha .mp4 e .txt. Se a fila estiver vazia, não publique nada e avise
    na notificação: "Fila de reels vazia: grave e mande os próximos áudios".
-2. Link público: `https://raw.githubusercontent.com/tecontoemumminuto-cyber/plantao-do-urubu/main/reels/fila/<arquivo>.mp4`
-   (confira com curl -I que responde 200).
+2. Link público do vídeo (o .mp4 precisa ter menos de 20 MB): use o jsDelivr com o hash do último commit, que entrega o
+   arquivo como video/mp4: `https://cdn.jsdelivr.net/gh/tecontoemumminuto-cyber/plantao-do-urubu@<HASH>/reels/fila/<arquivo>.mp4`
+   (`<HASH>` = `git rev-parse HEAD` depois do clone). Se o Make falhar ao baixar esse link, tente uma vez com o link raw:
+   `https://raw.githubusercontent.com/tecontoemumminuto-cyber/plantao-do-urubu/main/reels/fila/<arquivo>.mp4`.
 3. Make, cenário **7242205** (`scenarios_run`, `responsive: true`), com
    `data = {"media_type": "reel", "video_url": <link>, "caption": <texto do .txt>, "post_instagram": true, "post_facebook": true}`.
    Se o cenário estiver inativo, `scenarios_activate(7242205)` e tente de novo uma vez.
@@ -33,4 +35,4 @@ hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos c
   Para cada vídeo novo, copie e troque só as funções de cena; mantenha fundo, cores, fontes, legenda e encerramento.
 - Cores: fundo #0E0E0E, vermelho #D7141A, branco #F4F1EA, dourado #D9A441. Fontes: Anton (títulos) e Montserrat (textos).
 - Sem imagens reais de jogos nem escudos; usar os ícones de `motor/icones/` (SVG e PNG).
-- Saída: H.264 1080x1920 30 fps, AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s.
+- Saída: H.264 1080x1920 30 fps (crf 22, maxrate 4M), AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s e menos de 20 MB.
