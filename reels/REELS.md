@@ -1,0 +1,36 @@
+# Reels "Arquivo Rubro-Negro" do Plantão do Urubu
+
+Série de reels animados (60 a 90 s, 9:16) com curiosidades e histórias do Flamengo, estilo documentário com motion graphics,
+sem apresentador. O Marcos grava a narração; o vídeo é montado pelo motor desta pasta. Publicação: 1 reel por dia às 19h
+(America/Cuiaba), no Instagram @plantaodourubu e na Página do Facebook Plantão do Urubu, sem revisão prévia (aprovado em 08/12/2026).
+
+## Fila
+- `fila/NN_assunto.mp4` + `fila/NN_assunto.txt` (legenda). NN = ordem de publicação (01, 02, 03...).
+- `publicados/` = reels já publicados.
+
+## Publicação diária (tarefa agendada das 19h)
+1. Pegue o arquivo de MENOR número em `fila/` que tenha .mp4 e .txt. Se a fila estiver vazia, não publique nada e avise
+   na notificação: "Fila de reels vazia: grave e mande os próximos áudios".
+2. Link público: `https://raw.githubusercontent.com/tecontoemumminuto-cyber/plantao-do-urubu/main/reels/fila/<arquivo>.mp4`
+   (confira com curl -I que responde 200).
+3. Make, cenário **7242205** (`scenarios_run`, `responsive: true`), com
+   `data = {"media_type": "reel", "video_url": <link>, "caption": <texto do .txt>, "post_instagram": true, "post_facebook": true}`.
+   Se o cenário estiver inativo, `scenarios_activate(7242205)` e tente de novo uma vez.
+4. Confira com `executions_get`/`executions_get-detail` que saiu nos dois (reel do Instagram e reel do Facebook).
+   Se só um destino falhou, rode de novo só para ele (o outro = false). Nunca publique o mesmo reel duas vezes no mesmo destino.
+5. `git mv` o .mp4 e o .txt para `publicados/`, commit e push (`git -c push.negotiate=true push`).
+6. Notificação curta: "🎬 Reel publicado: <assunto>" + o que falhou, se falhou. Diga também quantos reels restam na fila.
+
+## Legenda (modelo)
+Emoji + "PLANTÃO DO URUBU" + emoji; 1 frase-gancho; 2 a 3 marcadores com emoji e os fatos; pergunta para os comentários com 👇;
+hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos confirmados.
+
+## Produção (quando o Marcos mandar os áudios)
+- Áudios numerados (02.mp3, 03.mp3...) na pasta do PC `C:\Users\User\Desktop\EDIÇÃO AUTOMATIZADA\PLANTÃO DO URUBU\Vídeos\audio`
+  (trilha padrão: `audios/trilha.mp3`, mixada ~16 dB abaixo da voz).
+- `motor/align.py AUDIO TEXTO SAIDA.json` casa o texto da narração com o áudio (pausas + sílabas).
+- `motor/render01.py` é o modelo do 1º vídeo (cenas, legenda karaokê, fundo, grão, banner final `icones/png/banner_plantao.png`).
+  Para cada vídeo novo, copie e troque só as funções de cena; mantenha fundo, cores, fontes, legenda e encerramento.
+- Cores: fundo #0E0E0E, vermelho #D7141A, branco #F4F1EA, dourado #D9A441. Fontes: Anton (títulos) e Montserrat (textos).
+- Sem imagens reais de jogos nem escudos; usar os ícones de `motor/icones/` (SVG e PNG).
+- Saída: H.264 1080x1920 30 fps, AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s.
