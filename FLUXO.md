@@ -16,7 +16,7 @@ O Marcos aprovou publicação automática (sem revisão prévia). Nunca invente 
 
 ## A. Notícias (segunda a sexta)
 1. Pesquise notícias do Flamengo das últimas 24h (WebSearch: site oficial flamengo.com.br/noticias/futebol, ge, ESPN, Lance, NETFLA, Record).
-   Escolha as 3 mais fortes e confirmadas que não estejam em `publicados/`. Rumor só deixando claro (mascote 06).
+   Escolha as 2 mais fortes e confirmadas (desde 08/12/2026 são só 2 notícias por dia: o 3º post do dia virou o reel das 19h, publicado pelo Make sozinho) que não estejam em `publicados/`. Rumor só deixando claro (mascote 06).
 2. Foto relacionada: prefira a foto oficial da notícia no site do Flamengo (arquivo em storage.googleapis.com/crf-strapi-media-prd;
    crédito na legenda da figura, ex. "Gilvan de Souza / CRF"). Sem foto oficial, use a foto da própria matéria (ex. s2-ge.glbimg.com)
    com o crédito que aparece lá. Baixe com curl. Se o download for bloqueado pela rede, NÃO gere essa notícia: avise no resumo final
