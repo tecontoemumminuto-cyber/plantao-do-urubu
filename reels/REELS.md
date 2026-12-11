@@ -38,10 +38,13 @@ hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos c
 - Saída: H.264 1080x1920 30 fps (crf 22, maxrate 4M), AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s e menos de 20 MB.
 
 ## Roteiros e agenda do 1º lote (aprovado em 08/12/2026)
-Textos de narração em `roteiros/` (só o que o Marcos lê, sem marcações). Ordem de publicação:
-01 Mundial 1981 (08/12) · 02 Por que o urubu (09/12) · 03 O Flamengo nasceu no mar (10/12) · 04 Os 3 minutos de Lima (11/12) ·
-05 Zico em números (12/12) · 06 O tetra da Libertadores (13/12) · 07 O maior público da história (14/12, véspera dos 63 anos do Fla-Flu de 1963).
-Análise de engajamento e visualizações combinada para 15/12/2026.
+Textos de narração em `roteiros/` (só o que o Marcos lê, sem marcações). O 01 saiu em 08/12. Os áudios de 02 a 07 chegaram em
+11/12 e a fila foi reordenada para o Fla-Flu de 1963 sair na véspera dos 63 anos (14/12). Ordem da fila (1 por dia, 19h):
+02 Por que o urubu (11/12) · 03 O Flamengo nasceu no mar (12/12) · 04 Os 3 minutos de Lima (13/12) ·
+05 O maior público da história (14/12) · 06 Zico em números (15/12) · 07 O tetra da Libertadores (16/12).
+Os números da fila (NN) seguem a ordem de publicação; os roteiros e os áudios brutos (`audios/brutos/NN.mp3`) mantêm a numeração original.
+Motor: `motor/base.py` (comum a todos) + `motor/renderNN.py` (cenas de cada vídeo, numeração do roteiro) + `motor/montar.sh NN slug`
+(renderiza e mixa: voz normalizada em -16 LUFS, trilha 16 dB abaixo). Alinhamentos em `motor/alignNN.json`.
 Fatos-base (já conferidos): urubu solto em 1969 em Fla x Botafogo, vitória 2x1, mascote anterior Popeye · fundação 17/11/1895, festa no
 15/11, azul e ouro trocado por rubro-negro em 1896, futebol em 1911 com dissidentes do Fluminense, 1º Fla-Flu 1912 (Flu 3x2) ·
 Lima 23/11/2019: Borré 14', Gabigol 89' e 90+2', 1ª final única, Brasileiro confirmado no dia seguinte · Zico: 508 gols (~730 jogos),

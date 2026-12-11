@@ -7,9 +7,19 @@ import re, json, subprocess, sys
 AUDIO, TXT, OUT = sys.argv[1:4]
 TEXT = open(TXT, encoding="utf-8").read()
 SPOKEN = {"13": "treze", "1981": "mil novecentos e oitenta e um"}
+try:
+    from num2words import num2words
+except ImportError:
+    num2words = None
+
+def falado(w):
+    k = re.sub(r"[^\w]", "", w)
+    if k in SPOKEN: return SPOKEN[k]
+    if k.isdigit() and num2words: return num2words(int(k), lang="pt_BR")
+    return w
 
 def syl(w):
-    w = SPOKEN.get(re.sub(r"[^\w]", "", w), w).lower()
+    w = falado(w).lower()
     return max(1, len(re.findall(r"[aeiouáéíóúâêôãõày]+", w)))
 
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", AUDIO],
