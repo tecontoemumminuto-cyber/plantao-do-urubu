@@ -1,14 +1,14 @@
 # Reels "Arquivo Rubro-Negro" do Plantão do Urubu
 
 Série de reels animados (60 a 90 s, 9:16) com curiosidades e histórias do Flamengo, estilo documentário com motion graphics,
-sem apresentador. O Marcos grava a narração; o vídeo é montado pelo motor desta pasta. Publicação: 1 reel por dia às 19h
+sem apresentador. O Marcos grava a narração; o vídeo é montado pelo motor desta pasta. Publicação: 1 reel por dia às 18h45
 (America/Cuiaba), no Instagram @plantaodourubu e na Página do Facebook Plantão do Urubu, sem revisão prévia (aprovado em 08/12/2026).
 
 ## Fila
 - `fila/NN_assunto.mp4` + `fila/NN_assunto.txt` (legenda). NN = ordem de publicação (01, 02, 03...).
 - `publicados/` = reels já publicados.
 
-## Publicação diária (tarefa agendada das 19h)
+## Publicação diária (tarefa agendada das 18h45)
 1. Pegue o arquivo de MENOR número em `fila/` que tenha .mp4 e .txt. Se a fila estiver vazia, não publique nada e avise
    na notificação: "Fila de reels vazia: grave e mande os próximos áudios".
 2. Link público do vídeo (o .mp4 precisa ter menos de 20 MB): use o jsDelivr com o hash do último commit, que entrega o
@@ -41,12 +41,9 @@ hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos c
   só gerar ilustrações novas com o OK do Marcos.
 - Saída: H.264 1080x1920 30 fps (crf 22, maxrate 4M), AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s e menos de 20 MB.
 
-> **PAUSADO em 11/12/2026 a pedido do Marcos:** os reels 02 a 07 estão em `em-revisao/` enquanto os ícones e elementos são refeitos.
-> Fila vazia = a tarefa das 19h não publica nada. Voltam para `fila/` quando o novo visual for aprovado.
-
 ## Roteiros e agenda do 1º lote (aprovado em 08/12/2026)
 Textos de narração em `roteiros/` (só o que o Marcos lê, sem marcações). O 01 saiu em 08/12. Os áudios de 02 a 07 chegaram em
-11/12 e a fila foi reordenada para o Fla-Flu de 1963 sair na véspera dos 63 anos (14/12). Ordem da fila (1 por dia, 19h):
+11/12 e a fila foi reordenada para o Fla-Flu de 1963 sair na véspera dos 63 anos (14/12). Ordem da fila (1 por dia, 18h45; visual v2 aprovado e fila liberada pelo Marcos em 11/12):
 02 Por que o urubu (11/12) · 03 O Flamengo nasceu no mar (12/12) · 04 Os 3 minutos de Lima (13/12) ·
 05 O maior público da história (14/12) · 06 Zico em números (15/12) · 07 O tetra da Libertadores (16/12).
 Os números da fila (NN) seguem a ordem de publicação; os roteiros e os áudios brutos (`audios/brutos/NN.mp3`) mantêm a numeração original.
