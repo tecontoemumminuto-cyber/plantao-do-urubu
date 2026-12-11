@@ -43,13 +43,14 @@ def sc_mar(L, d, t, t0, t1):
     put(L, txt("ANTES DO FUTEBOL", "anton", 110, WHITE), W / 2, 560 + rise(t, t0), 1, fade(t, wt("antes")))
     tm = wt("nasceu", S[1])
     put(L, txt("NASCEU NO MAR", "anton", 150, RED), W / 2, 760, pop(t, tm))
-    if t >= tm: barco(d, W / 2, 1000, 0.9 * fade(t, tm), t)
+    if t >= tm: put(L, icon("barco"), W / 2, 1010 + 8 * math.sin(t * 2.4), 1.05 * pop(t, tm))
 
 
 def sc_1895(L, d, t, t0, t1):
     ondas(d, t, 1060, 3, 14, (45, 45, 45))
     put(L, txt(str(1800 + counter(t, t0, 95, 0.7)), "anton", 300, GOLD), W / 2, 520, pop(t, t0))
-    if t >= wt("remadores", t0) - 0.1: barco(d, W / 2, 930, 0.8, t)
+    tr = wt("remadores", t0)
+    if t >= tr - 0.1: put(L, icon("barco"), W / 2, 960 + 8 * math.sin(t * 2.4), 0.85 * pop(t, tr - 0.1))
     put(L, txt("JOVENS REMADORES", "b", 44, WHITE), W / 2, 790, 1, fade(t, wt("remadores", t0)))
     put(L, txt("GRUPO DE REGATAS", "anton", 110, WHITE), W / 2, 1180, pop(t, wt("Grupo", t0 + 0.5)))
     put(L, txt("DO FLAMENGO", "anton", 110, RED), W / 2, 1300, 1, fade(t, wt("Flamengo", t0 + 0.5)))
@@ -153,4 +154,6 @@ def sc_nome(L, d, t, t0, t1):
 SCENES = [(0, S[2], sc_mar), (S[2], S[3], sc_1895), (S[3], S[6], sc_datas), (S[6], S[9], sc_cores), (S[9], S[10], sc_desbota),
           (S[10], S[12], sc_1896), (S[12], S[14], sc_futebol), (S[14], S[16], sc_racha), (S[16], S[19], sc_flaflu),
           (S[19], S[20], sc_torcida), (S[20], S[22], sc_nome), (S[22], 0, sc_fim)]
+base.MASCOTE[:] = [(0.3, S[2] - 0.3, 1, "d"), (S[6], S[9] - 0.2, 6, "e"), (S[10], S[12] - 0.2, 2, "d"),
+                  (S[14], S[16] - 0.2, 8, "e"), (wt("venceu", S[16]), S[19] - 0.2, 7, "d"), (S[19], S[20] - 0.2, 5, "e")]
 base.run(SCENES, sys.argv)

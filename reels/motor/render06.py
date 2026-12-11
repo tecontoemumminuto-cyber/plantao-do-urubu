@@ -125,4 +125,6 @@ def sc_quinta(L, d, t, t0, t1):
 SCENES = [(0, S[3], sc_abertura), (S[3], S[7], sc_1981), (S[7], S[10], sc_2019), (S[10], S[14], sc_2022),
           (S[14], S[20], sc_2025), (S[20], S[22], sc_tetra), (S[22], S[25], sc_finais), (S[25], S[27], sc_quinta),
           (S[27], 0, sc_fim)]
+base.MASCOTE[:] = [(0.4, S[3] - 0.3, 5, "d"), (S[7], S[10] - 0.2, 2, "e"), (wt("Um", S[19]), S[22] - 0.2, 2, "d"),
+                  (S[25], S[27] - 0.2, 8, "e")]
 base.run(SCENES, sys.argv)

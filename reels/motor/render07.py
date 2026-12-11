@@ -99,4 +99,6 @@ def sc_artilheiro(L, d, t, t0, t1):
 SCENES = [(0, S[3], sc_data), (S[3], S[4], sc_publico), (S[4], S[6], sc_recorde), (S[6], S[9], sc_dobro),
           (S[9], S[12], sc_jogo), (S[12], S[13], sc_titulo), (S[13], wt("aquele", S[17]), sc_menino), (wt("aquele", S[17]), S[18], sc_artilheiro),
           (S[18], 0, sc_fim)]
+base.MASCOTE[:] = [(S[3], S[4] - 0.2, 5, "d"), (S[9], S[12] - 0.2, 6, "e"), (S[12], S[13] - 0.2, 2, "d"),
+                  (S[15], S[16] - 0.1, 8, "e"), (wt("aquele", S[17]), S[18] - 0.3, 5, "d")]
 base.run(SCENES, sys.argv)

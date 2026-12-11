@@ -111,4 +111,6 @@ def sc_voce(L, d, t, t0, t1):
 SCENES = [(0, S[2], sc_magrinho), (S[2], S[3], sc_maior), (S[3], S[4], sc_titulo), (S[4], S[7], sc_gols),
           (S[7], S[9], sc_maraca), (S[9], S[11], sc_flaflu), (S[11], S[12], sc_1979), (S[12], S[14], sc_titulos),
           (S[14], S[16], sc_liverpool), (S[16], S[18], sc_galinho), (S[18], S[20], sc_voce), (S[20], 0, sc_fim)]
+base.MASCOTE[:] = [(wt("duvidou"), S[2] - 0.2, 6, "d"), (S[4], S[7] - 0.2, 5, "e"), (S[9], S[11] - 0.2, 8, "d"),
+                  (S[12], S[14] - 0.2, 2, "e"), (S[18], S[20] - 0.2, 8, "d")]
 base.run(SCENES, sys.argv)

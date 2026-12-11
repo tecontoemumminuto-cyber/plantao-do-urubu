@@ -131,4 +131,6 @@ def sc_feliz(L, d, t, t0, t1):
 SCENES = [(0, S[3], sc_data), (S[3], S[4], sc_unico), (S[4], S[5], sc_38), (S[5], S[6], sc_river),
           (S[6], S[8], sc_borre), (S[8], S[12], sc_relogio), (S[12], S[18], sc_virada), (S[18], S[20], sc_gloria),
           (S[20], S[22], sc_brasileiro), (S[22], S[23], sc_duas), (S[23], S[24], sc_feliz), (S[24], 0, sc_fim)]
+base.MASCOTE[:] = [(S[4], S[5] - 0.2, 6, "d"), (G1 - 0.1, S[8] - 0.2, 7, "e"), (wt("oitenta", S[8]), S[12] - 0.2, 6, "d"),
+                  (G2 - 0.05, S[18] - 0.2, 2, "e"), (S[18], S[20] - 0.2, 3, "d"), (S[22], S[23] - 0.2, 5, "e")]
 base.run(SCENES, sys.argv)

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A4F"/><stop offset="0.55" stop-color="#D7141A"/><stop offset="1" stop-color="#8E0A0E"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="0.35" stop-color="#E9B54E"/><stop offset="0.7" stop-color="#B98222"/><stop offset="1" stop-color="#7C5312"/></linearGradient>
+ <linearGradient id="goldv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="0.5" stop-color="#D9A441"/><stop offset="1" stop-color="#8A5C15"/></linearGradient>
+ <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFCAC0"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4A4A"/><stop offset="1" stop-color="#151515"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2A77E"/><stop offset="1" stop-color="#A8684A"/></linearGradient>
+ <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA65E"/><stop offset="1" stop-color="#1B6232"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A9A9A"/><stop offset="0.45" stop-color="#F4F4F4"/><stop offset="1" stop-color="#7A7A7A"/></linearGradient>
+ <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#E0A800"/></linearGradient>
+ <radialGradient id="ballg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#E6E2DA"/><stop offset="1" stop-color="#9C978E"/></radialGradient>
+ <radialGradient id="globe" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#3B3B3B"/><stop offset="1" stop-color="#121212"/></radialGradient>
+ <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#141414"/><rect width="40" height="20" fill="#D7141A"/></pattern>
+ <linearGradient id="fold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="0.25" stop-color="#000" stop-opacity="0"/><stop offset="0.75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></linearGradient>
+</defs><g filter="url(#sh)"><rect x="36" y="120" width="440" height="260" rx="26" fill="url(#dark)" stroke="#0E0E0E" stroke-width="12"/><rect x="70" y="160" width="150" height="180" rx="14" fill="#101010" stroke="#555" stroke-width="4"/><rect x="292" y="160" width="150" height="180" rx="14" fill="#101010" stroke="#555" stroke-width="4"/><text x="145" y="314" font-family="Anton" font-size="150" text-anchor="middle" fill="url(#red)">3</text><text x="367" y="314" font-family="Anton" font-size="150" text-anchor="middle" fill="#F4F1EA">0</text><circle cx="256" cy="226" r="9" fill="url(#gold)"/><circle cx="256" cy="276" r="9" fill="url(#gold)"/><rect x="120" y="378" width="18" height="90" fill="url(#steel)"/><rect x="374" y="378" width="18" height="90" fill="url(#steel)"/></g></svg>

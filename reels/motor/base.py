@@ -56,8 +56,61 @@ def wt(word, after=0.0, end=False):
     raise KeyError(word)
 
 
+ICON2 = os.path.join(AQUI, "icones2/png/")
+IA = os.path.join(AQUI, "ia/")
+MASC = os.path.join(AQUI, "..", "..", "mascotes/")
+# ilustrações 3D (IA) e mascote no lugar de ícones do kit; o resto vem do kit v2 (vetores) e, se faltar, do v1
+OVERRIDE = {"estadio": ("ia", "estadio", 1.15), "camisa_10": ("ia", "camisa10", 1.0), "taca_mundial": ("ia", "taca", 1.05),
+            "barco": ("ia", "barco", 1.0), "urubu_silhueta": ("masc", "02_comemorando_vitoria", 1.0)}
+
+
+def _hires(path, box=1024, fill=1.0):
+    """recorta a área útil, encaixa num quadrado `box` e marca info['k'] para valer como 512 px"""
+    im = Image.open(path).convert("RGBA")
+    im = im.crop(im.getbbox())
+    r = box * fill / max(im.size)
+    im = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+    c = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+    c.alpha_composite(im, ((box - im.width) // 2, (box - im.height) // 2))
+    c.info["k"] = 512 / box
+    return c
+
+
 @lru_cache(None)
-def icon(name): return Image.open(ICON + name + ".png").convert("RGBA")
+def icon(name):
+    if name in OVERRIDE:
+        kind, f, fill = OVERRIDE[name]
+        return _hires((IA if kind == "ia" else MASC) + f + ".png", 1024, min(1.0, 0.92 * fill))
+    if os.path.exists(ICON2 + name + ".png"):
+        return Image.open(ICON2 + name + ".png").convert("RGBA")
+    return Image.open(ICON + name + ".png").convert("RGBA")
+
+
+@lru_cache(None)
+def mascote(pose):
+    """pose = número 1..8 (01 repórter, 02 comemorando, 03 guerreiro, 04 determinado, 05 óculos, 06 pensativo, 07 desespero, 08 apontando)"""
+    import glob
+    f = sorted(glob.glob(MASC + f"{pose:02d}_*.png"))[0]
+    im = Image.open(f).convert("RGBA")
+    im = im.crop(im.getbbox())
+    h = 400
+    return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+
+
+MASCOTE = []  # [(início, fim, pose, lado)] preenchido por cada renderNN.py; lado = "d" (direita) ou "e" (esquerda)
+
+
+def draw_mascote(fr, t):
+    for (a, b, pose, lado) in MASCOTE:
+        if a <= t < b + 0.3:
+            m = mascote(pose)
+            if lado == "e": m = m.transpose(Image.FLIP_LEFT_RIGHT)
+            pin = back((t - a) / 0.45)
+            out = clamp((t - b) / 0.3)
+            y = H - m.height + 60 + (1 - pin) * 420 + out * 420 + 6 * math.sin(t * 3.2)
+            x = (W - m.width - 10) if lado == "d" else 10
+            if y < H:
+                fr.alpha_composite(m, (int(x), int(y)))
 
 
 @lru_cache(None)
@@ -91,7 +144,8 @@ def scaled(spr_id, s):
 
 SPR = {}
 def put(layer, spr, cx, cy, s=1.0, a=1.0):
-    if s <= 0.02 or a <= 0.02: return
+    s *= spr.info.get("k", 1.0) if hasattr(spr, "info") else 1.0
+    if s <= 0.01 or a <= 0.02: return
     key = id(spr); SPR[key] = spr
     im = scaled(key, round(s / 0.015) * 0.015) if abs(s - 1) > 0.008 else spr
     if a < 0.98:
@@ -251,6 +305,7 @@ def run(scenes, argv):
                 if alpha < 0.99: L.putalpha(L.getchannel("A").point(lambda v: int(v * alpha)))
                 fr.alpha_composite(L)
         fr.alpha_composite(top)
+        draw_mascote(fr, t)
         if t < AL["duration"] + 0.3: draw_caption(fr, t, CAP)
         out = Image.blend(fr.convert("RGB"), GRAIN[fi % 6], 0.06)
         if t > TOTAL - 0.5:

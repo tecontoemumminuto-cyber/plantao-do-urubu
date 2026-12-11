@@ -130,4 +130,6 @@ SCENES = [(0, S[1], sc_ofensa), (S[1], S[3], sc_provoca), (S[3], S[4], sc_1969),
           (S[6], S[9], sc_solta), (S[9], S[11], sc_grito), (S[11], S[12], sc_placar), (S[12], S[13], sc_popeye),
           (S[13], S[14], sc_ninguem), (S[14], S[16], sc_virou), (S[16], S[17], sc_hoje), (S[17], S[18], sc_simbolo),
           (S[18], 0, sc_fim)]
+base.MASCOTE[:] = [(S[1], S[3] - 0.3, 7, "d"), (S[3], S[4] - 0.2, 4, "e"), (wt("explodiu", S[6]), S[11] - 0.2, 2, "d"),
+                  (S[12], S[13] - 0.2, 6, "e"), (S[14], S[16] - 0.2, 3, "d"), (S[17], S[18] - 0.3, 5, "e")]
 base.run(SCENES, sys.argv)

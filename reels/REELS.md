@@ -34,7 +34,11 @@ hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos c
 - `motor/render01.py` é o modelo do 1º vídeo (cenas, legenda karaokê, fundo, grão, banner final `icones/png/banner_plantao.png`).
   Para cada vídeo novo, copie e troque só as funções de cena; mantenha fundo, cores, fontes, legenda e encerramento.
 - Cores: fundo #0E0E0E, vermelho #D7141A, branco #F4F1EA, dourado #D9A441. Fontes: Anton (títulos) e Montserrat (textos).
-- Sem imagens reais de jogos nem escudos; usar os ícones de `motor/icones/` (SVG e PNG).
+- Sem imagens reais de jogos nem escudos. Visual v2 (aprovado em 11/12/2026): ícones vetoriais com volume e sombra em
+  `motor/icones2/` (gerados por `motor/icons2.py`), 4 ilustrações 3D feitas com IA em `motor/ia/` (taça, estádio, camisa 10, barco;
+  sem escudo e sem rosto de jogador) e o mascote 3D de `mascotes/` reagindo no canto de baixo (lista `base.MASCOTE` em cada renderNN.py).
+  O `base.icon()` procura nessa ordem: substituições (IA/mascote) → icones2 → icones (v1). Créditos do vidIQ são limitados:
+  só gerar ilustrações novas com o OK do Marcos.
 - Saída: H.264 1080x1920 30 fps (crf 22, maxrate 4M), AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s e menos de 20 MB.
 
 > **PAUSADO em 11/12/2026 a pedido do Marcos:** os reels 02 a 07 estão em `em-revisao/` enquanto os ícones e elementos são refeitos.
