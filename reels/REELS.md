@@ -37,6 +37,9 @@ hashtags #Flamengo #Mengão #CRF + 2 a 3 do tema + #PlantãoDoUrubu. Só fatos c
 - Sem imagens reais de jogos nem escudos; usar os ícones de `motor/icones/` (SVG e PNG).
 - Saída: H.264 1080x1920 30 fps (crf 22, maxrate 4M), AAC 128k 48 kHz, `-movflags +faststart`, menos de 90 s e menos de 20 MB.
 
+> **PAUSADO em 11/12/2026 a pedido do Marcos:** os reels 02 a 07 estão em `em-revisao/` enquanto os ícones e elementos são refeitos.
+> Fila vazia = a tarefa das 19h não publica nada. Voltam para `fila/` quando o novo visual for aprovado.
+
 ## Roteiros e agenda do 1º lote (aprovado em 08/12/2026)
 Textos de narração em `roteiros/` (só o que o Marcos lê, sem marcações). O 01 saiu em 08/12. Os áudios de 02 a 07 chegaram em
 11/12 e a fila foi reordenada para o Fla-Flu de 1963 sair na véspera dos 63 anos (14/12). Ordem da fila (1 por dia, 19h):
